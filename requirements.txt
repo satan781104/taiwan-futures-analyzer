@@ -1,0 +1,8 @@
+pandas
+numpy
+openpyxl
+xlrd
+fastapi
+uvicorn
+pytest
+httpx

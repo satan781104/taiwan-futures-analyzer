@@ -137,8 +137,10 @@ def calculate_transition_matrix(df: pd.DataFrame):
     count_matrix.columns.name = "下一根型態"
 
     # 6. 計算每一列的轉移機率
+    #把每一列（同一種「目前型態 t」）加總，代表從這個型態出發總共發生過幾次有效轉移
     row_totals = count_matrix.sum(axis=1)
-
+    #axis=0（最容易混淆的參數）：• 在這裡，axis=0 的意思是「將 row_totals 沿著垂直方向（Index / 列索引）對齊」。
+    # 簡單來說，就是讓 count_matrix 的第 0 列除以 row_totals 的第 0 個值，第 1 列除以 row_totals 的第 1 個值，依此類推。
     probability_matrix = count_matrix.div(
         row_totals.replace(0, np.nan),
         axis=0

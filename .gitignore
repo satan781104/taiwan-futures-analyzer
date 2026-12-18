@@ -32,3 +32,6 @@ Desktop.ini
 # Raw market data should be obtained independently
 data/input/*
 !data/input/.gitkeep
+
+# Generated visualization output
+market_chart.html
